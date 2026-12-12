@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  }
+
+  html.dark {
+    background-color: #070d1d;
+    color: #f8fafc;
+  }
+
+  /* Custom subtle winter scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #070d1d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(14, 165, 233, 0.35);
+    border-radius: 9999px;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(186, 230, 253, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.55);
+  }
+}
+
+@layer components {
+  .frost-card {
+    @apply backdrop-blur-md bg-white/80 border border-slate-900/10 shadow-[0_8px_30px_rgba(15,23,42,0.07)] transition-all duration-300 dark:bg-white/[0.06] dark:border-white/10 dark:shadow-none;
+  }
+
+  .frost-card-hover {
+    @apply frost-card hover:bg-white/95 hover:border-sky-400/50 hover:shadow-[0_12px_32px_rgba(14,165,233,0.14)] dark:hover:bg-white/[0.09] dark:hover:border-[#38BDF8]/40 dark:hover:shadow-[0_0_24px_rgba(56,189,248,0.12)];
+  }
+}
+
+/* ============================================================
+   Leaflet Arctic / Winter Map Styling (Light & Dark Themes)
+   ============================================================ */
+.arctic-map .leaflet-container {
+  background-color: #e0f2fe;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+html.dark .arctic-map .leaflet-container {
+  background-color: #0b132b;
+}
+
+/* Light theme: crisp cool winter frost tint */
+.arctic-map .leaflet-tile-pane {
+  filter: saturate(0.75) brightness(1.03) contrast(1.02);
+}
+
+/* Dark theme: shift OpenStreetMap tiles into an icy-blue polar night palette */
+html.dark .arctic-map .leaflet-tile-pane {
+  filter: invert(95%) hue-rotate(192deg) brightness(0.9) contrast(1.06) saturate(0.95);
+}
+
+/* Style Leaflet zoom & attribution controls to match frosted-glass theme */
+.arctic-map .leaflet-control-zoom {
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.dark .arctic-map .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 24px rgba(11, 19, 43, 0.45) !important;
+}
+
+.arctic-map .leaflet-control-zoom a {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #0284c7 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark .arctic-map .leaflet-control-zoom a {
+  background-color: rgba(11, 19, 43, 0.78) !important;
+  color: #bae6fd !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.arctic-map .leaflet-control-zoom a:hover {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+  color: #0f172a !important;
+}
+
+html.dark .arctic-map .leaflet-control-zoom a:hover {
+  background-color: rgba(56, 189, 248, 0.2) !important;
+  color: #f8fafc !important;
+}
+
+.arctic-map .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(51, 65, 85, 0.8) !important;
+  backdrop-filter: blur(8px);
+  border-top-left-radius: 0.5rem;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+}
+
+html.dark .arctic-map .leaflet-control-attribution {
+  background: rgba(11, 19, 43, 0.72) !important;
+  color: rgba(186, 230, 253, 0.65) !important;
+}
+
+.arctic-map .leaflet-control-attribution a {
+  color: #0284c7 !important;
+}
+
+html.dark .arctic-map .leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Pulsing Cyan Radar Marker */
+.arctic-radar-marker {
+  background: transparent;
+  border: none;
+}
+
+.arctic-radar-wrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arctic-radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #0ea5e9;
+  background-color: rgba(14, 165, 233, 0.22);
+  animation: arctic-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.arctic-radar-ring-delay {
+  animation-delay: 1.2s;
+}
+
+.arctic-radar-core {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #bae6fd;
+  border: 2px solid #0b132b;
+  box-shadow: 0 0 14px #38bdf8, 0 0 28px rgba(56, 189, 248, 0.6);
+}
+
+@keyframes arctic-pulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  80%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
